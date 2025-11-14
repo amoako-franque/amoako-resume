@@ -13,6 +13,339 @@
         <!-- <link rel="preload" href="./fonts/FiraGO-Regular.latin.woff2" as="font" crossorigin="anonymous"> -->
         <link href="./build.css" rel="stylesheet">
         <title>Frank Amoako Boafo — Resume</title>
+        <style>
+            body {
+                transition: background-color 0.3s ease, color 0.3s ease;
+            }
+
+            body.dark-mode {
+                background-color: #0f172a;
+                color: #e5e7eb;
+            }
+
+            body.dark-mode .page {
+                background-color: #0f172a;
+            }
+
+            .tab-content {
+                display: none;
+            }
+
+            .tab-content.active {
+                display: block;
+            }
+
+            .tab-button {
+                cursor: pointer;
+                padding: 0.75rem 1.5rem;
+                border: none;
+                background-color: #e5e7eb;
+                color: #374151;
+                font-weight: 600;
+                transition: all 0.3s;
+                border-radius: 0.5rem 0.5rem 0 0;
+            }
+
+            .tab-button.active {
+                background-color: #374151;
+                color: #f9fafb;
+            }
+
+            .tab-button:hover {
+                background-color: #d1d5db;
+            }
+
+            .tab-button.active:hover {
+                background-color: #4b5563;
+            }
+
+            .tabs-container {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .theme-toggle {
+                cursor: pointer;
+                padding: 0.6rem 1.25rem;
+                border-radius: 9999px;
+                border: 2px solid #d1d5db;
+                font-weight: 600;
+                color: #374151;
+                background-color: transparent;
+                transition: all 0.3s;
+            }
+
+            .theme-toggle:hover {
+                background-color: #e5e7eb;
+            }
+
+            .download-btn {
+                cursor: pointer;
+                padding: 0.6rem 1.25rem;
+                border-radius: 9999px;
+                border: none;
+                font-weight: 600;
+                color: #ffffff;
+                background-color: #667eea;
+                transition: all 0.3s;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .download-btn:hover {
+                background-color: #5568d3;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+                transform: translateY(-1px);
+            }
+
+            .download-btn:active {
+                transform: translateY(0);
+            }
+
+            .download-btn svg {
+                width: 16px;
+                height: 16px;
+                fill: currentColor;
+            }
+
+            body.dark-mode .download-btn {
+                background-color: #4f46e5;
+            }
+
+            body.dark-mode .download-btn:hover {
+                background-color: #4338ca;
+            }
+
+            .download-buttons-container {
+                display: flex;
+                gap: 0.75rem;
+                align-items: center;
+                margin-left: auto;
+            }
+
+            @media (max-width: 768px) {
+                .download-buttons-container {
+                    flex-direction: row;
+                    gap: 0.5rem;
+                    margin-left: 0;
+                    width: 100%;
+                    justify-content: center;
+                }
+
+                .download-btn {
+                    flex: 1;
+                    justify-content: center;
+                    padding: 0.75rem 1rem;
+                    font-size: 0.875rem;
+                }
+
+                .flex.flex-wrap.items-center.gap-3 {
+                    flex-direction: column;
+                }
+
+                .tabs-container {
+                    width: 100%;
+                }
+
+                .tab-button {
+                    flex: 1;
+                }
+
+                .theme-toggle {
+                    width: 100%;
+                    text-align: center;
+                }
+            }
+
+            body.dark-mode .tab-button {
+                background-color: #1f2937;
+                color: #f9fafb;
+                border: 1px solid #374151;
+            }
+
+            body.dark-mode .tab-button.active {
+                background-color: #2563eb;
+            }
+
+            body.dark-mode .tab-button:hover {
+                background-color: #111827;
+            }
+
+            body.dark-mode .theme-toggle {
+                border-color: #374151;
+                color: #e5e7eb;
+            }
+
+            body.dark-mode .theme-toggle:hover {
+                background-color: #1f2937;
+            }
+
+            body.dark-mode .bg-white {
+                background-color: #111827 !important;
+            }
+
+            body.dark-mode .bg-gray-700 {
+                background-color: #374151 !important;
+            }
+
+            body.dark-mode .bg-gray-200 {
+                background-color: #1f2937 !important;
+                color: #e5e7eb !important;
+            }
+
+            body.dark-mode .text-gray-700,
+            body.dark-mode .text-gray-650,
+            body.dark-mode .text-gray-600,
+            body.dark-mode .text-gray-550,
+            body.dark-mode .text-gray-200,
+            body.dark-mode .text-gray-750,
+            body.dark-mode .text-gray-650 {
+                color: #e5e7eb !important;
+            }
+
+            body.dark-mode .text-gray-550 {
+                color: #cbd5f5 !important;
+            }
+
+            body.dark-mode .text-gray-650 {
+                color: #cbd5f5 !important;
+            }
+
+            body.dark-mode a {
+                color: #93c5fd;
+            }
+
+            @media print {
+
+                body,
+                .page,
+                section,
+                div,
+                p,
+                h1,
+                h2,
+                h3,
+                ul,
+                li,
+                a,
+                span {
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                }
+
+                body {
+                    background-color: #ffffff !important;
+                }
+
+                body.dark-mode {
+                    background-color: #0f172a !important;
+                }
+
+                body.dark-mode .page {
+                    background-color: #0f172a !important;
+                }
+
+                body.dark-mode .bg-white {
+                    background-color: #111827 !important;
+                }
+
+                .tabs-container {
+                    display: none !important;
+                }
+
+                .tab-content {
+                    display: none !important;
+                }
+
+                .tab-content.active {
+                    display: block !important;
+                }
+
+                .tab-content[style*="display: block"] {
+                    display: block !important;
+                }
+
+                .theme-toggle {
+                    display: none !important;
+                }
+
+                .download-buttons-container {
+                    display: none !important;
+                }
+
+                /* Hide any tab content that is not the active one */
+                .tab-content:not(.active) {
+                    display: none !important;
+                    visibility: hidden !important;
+                }
+
+                /* Ensure content fits on page */
+                .page {
+                    max-width: 100% !important;
+                    width: 100% !important;
+                    margin: 0 auto !important;
+                    padding: 0.4in !important;
+                    box-sizing: border-box !important;
+                    page-break-inside: avoid !important;
+                }
+
+                /* Reduce font sizes slightly for better fit */
+                body {
+                    font-size: 0.9em !important;
+                }
+
+                /* Adjust spacing and page breaks for print */
+                section {
+                    margin-bottom: 0.3in !important;
+                    page-break-inside: avoid !important;
+                    break-inside: avoid !important;
+                }
+
+                /* Adjust column layout for print */
+                [class*="col-count-2"] {
+                    column-count: 2 !important;
+                    column-gap: 0.4in !important;
+                }
+
+                .break-inside-avoid {
+                    page-break-inside: avoid !important;
+                    break-inside: avoid !important;
+                }
+
+                /* Ensure proper spacing */
+                h1,
+                h2,
+                h3 {
+                    page-break-after: avoid !important;
+                    break-after: avoid !important;
+                }
+
+                /* Dark mode print styles */
+                body.dark-mode .text-gray-700,
+                body.dark-mode .text-gray-650,
+                body.dark-mode .text-gray-600,
+                body.dark-mode .text-gray-550,
+                body.dark-mode .text-gray-750 {
+                    color: #e5e7eb !important;
+                }
+
+                body.dark-mode .bg-gray-200 {
+                    background-color: #1f2937 !important;
+                    color: #e5e7eb !important;
+                }
+
+                body.dark-mode .bg-gray-700 {
+                    background-color: #374151 !important;
+                }
+
+                body.dark-mode .text-gray-200 {
+                    color: #f9fafb !important;
+                }
+            }
+        </style>
     </head>
 
     <body>
@@ -22,271 +355,352 @@
             <div
                 class="p-6 mx-auto page max-w-2xl print:max-w-letter md:max-w-letter md:h-letter xsm:p-8 sm:p-9 md:p-16 bg-white">
 
-                <!-- Name -->
-                <header class="flex items-center mb-8 md:mb-11">
-                    <div class="initials-container mr-5 flex items-center justify-center bg-gray-700 font-semibold print:bg-black rounded-full"
-                        style="width: 3.5rem; height: 3.5rem; min-width: 3.5rem;">
-                        <div class="text-xl leading-none">
-                            <span class="text-teal-400">F</span><span class="text-green-400">A</span><span
-                                class="text-blue-300">B</span>
-                        </div>
+                <!-- Tabs, Download Button & Theme Toggle -->
+                <div class="flex flex-wrap items-center gap-3 mb-6 print:hidden">
+                    <div class="tabs-container">
+                        <button class="tab-button active" onclick="switchTab('software', this)">Software
+                            Developer</button>
+                        <button class="tab-button" onclick="switchTab('pharmacist', this)">Pharmacist</button>
                     </div>
-                    <h1
-                        class="text-2xl bg-gray-700 animate-pulse duration-300  font-semibold rounded-r-full pl-4 pr-4 -ml-8 text-gray-200 pb-px">
-                        Dr. (Pharm) Frank Amoako Boafo
-                    </h1>
-                </header>
-                <!-- end Name -->
+                    <div class="download-buttons-container">
+                        <button id="download-software" type="button" class="download-btn"
+                            onclick="downloadResume('software')" title="Download Software Developer Resume">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download PDF
+                        </button>
+                        <button id="download-pharmacist" type="button" class="download-btn"
+                            onclick="downloadResume('pharmacist')" title="Download Pharmacist Resume"
+                            style="display: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download PDF
+                        </button>
+                    </div>
+                    <button id="theme-toggle" type="button" class="theme-toggle" onclick="toggleTheme()">
+                        Dark Mode
+                    </button>
+                </div>
 
-                <!-- Column -->
-                <div
-                    class="md:col-count-2 print:col-count-2 col-gap-md md:h-letter-col print:h-letter-col col-fill-auto">
-
-                    <section class="mt-8 first:mt-0">
-
-                        <!-- To keep in the same column -->
-                        <div class="break-inside-avoid">
-                            <!-- call me franque -->
-
-                            <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                About
-                            </h2>
-
-                            <section class="mb-4.5 break-inside-avoid">
-                                <p class="mt-2.1 text-md text-gray-700 leading-normal">
-
-                                    Enthusiastic and fast-learning <span
-                                        class="font-medium text-gray-600 print:text-black">Fullstack Developer</span>
-                                    passionate about delivering scalable, impactful digital products. Adaptable,
-                                    solution-oriented, and thrives in collaborative environments while taking initiative
-                                    in problem-solving. A highly skilled and experienced in healthcare applications
-                                    development.
-                                </p>
-                            </section>
-
+                <!-- Software Developer Resume -->
+                <div id="software" class="tab-content active">
+                    <!-- Name -->
+                    <header class="flex items-center mb-8 md:mb-11">
+                        <div class="initials-container mr-5 flex items-center justify-center bg-gray-700 font-semibold print:bg-black rounded-full"
+                            style="width: 3.5rem; height: 3.5rem; min-width: 3.5rem;">
+                            <div class="text-xl leading-none">
+                                <span class="text-teal-400">F</span><span class="text-green-400">A</span><span
+                                    class="text-blue-300">B</span>
+                            </div>
                         </div>
+                        <h1
+                            class="text-2xl bg-gray-700 animate-pulse duration-300  font-semibold rounded-r-full pl-4 pr-4 -ml-8 text-gray-200 pb-px">
+                            Frank Amoako Boafo
+                        </h1>
+                    </header>
+                    <!-- end Name -->
 
-                    </section>
-                    <section class="mt-8 first:mt-0">
+                    <!-- Column -->
+                    <div
+                        class="md:col-count-2 print:col-count-2 col-gap-md md:h-letter-col print:h-letter-col col-fill-auto">
 
-                        <!-- To keep in the same column -->
-                        <div class="break-inside-avoid">
+                        <section class="mt-8 first:mt-0">
 
-                            <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                EDUCATION
-                            </h2>
+                            <!-- To keep in the same column -->
+                            <div class="break-inside-avoid">
+                                <!-- call me franque -->
+
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    ABOUT
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
+
+                                        Enthusiastic and fast-learning <span
+                                            class="font-medium text-gray-600 print:text-black">Fullstack
+                                            Developer</span>
+                                        passionate about delivering scalable, impactful digital products. Adaptable,
+                                        solution-oriented, and thrives in collaborative environments while taking
+                                        initiative
+                                        in problem-solving. A highly skilled and experienced in healthcare applications
+                                        development.
+                                    </p>
+                                </section>
+
+                            </div>
+
+                        </section>
+                        <section class="mt-8 first:mt-0">
+
+                            <!-- To keep in the same column -->
+                            <div class="break-inside-avoid">
+
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    EDUCATION
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Kwame Nkrumah University of Science and Technology
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            2020 – 2022 | Doctor of Pharmacy
+                                        </p>
+                                    </header>
+
+                                </section>
+
+                            </div>
+
+
 
                             <section class="mb-4.5 break-inside-avoid">
                                 <header>
                                     <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                        Kwame Nkrumah University of Science and Technology
+                                        Central University
                                     </h3>
                                     <p class="leading-normal text-md text-gray-650">
-                                        2020 – 2022 | Doctor of Pharmacy
+                                        2012 – 2016| Bachelor of Pharmacy
                                     </p>
                                 </header>
-
                             </section>
-
-                        </div>
-
-
-
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    Central University
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    2012 – 2016| Bachelor of Pharmacy
-                                </p>
-                            </header>
                         </section>
-                    </section>
 
-                    <section class="mt-8 first:mt-0">
+                        <section class="mt-8 first:mt-0">
 
-                        <!-- To keep in the same column -->
-                        <div class="break-inside-avoid">
+                            <!-- To keep in the same column -->
+                            <div class="break-inside-avoid">
 
-                            <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                EXPERIENCE
-                            </h2>
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    EXPERIENCE
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Slightly Techie
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Aug 2023 – Present | Tutor – Node.js
+                                        </p>
+                                    </header>
+                                    <p class="leading-normal text-md text-gray-650">
+                                        Accra
+                                    </p>
+                                </section>
+
+                            </div>
 
                             <section class="mb-4.5 break-inside-avoid">
                                 <header>
                                     <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                        Slightly Techie
+                                        Trenchlabs
                                     </h3>
                                     <p class="leading-normal text-md text-gray-650">
-                                        Aug 2023 – Present | Tutor – Node.js
+                                        Mar 2021 – Present | Fullstack Developer (Part-time)
                                     </p>
                                 </header>
                                 <p class="leading-normal text-md text-gray-650">
                                     Accra
                                 </p>
+                                <ul class="">
+                                    <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        <span
+                                            class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                        Building a platform to improve healthcare delivery in the country
+                                    </li>
+                                    <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        <span
+                                            class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                        System testing to begin soon
+                                    </li>
+                                </ul>
                             </section>
-
-                        </div>
-
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    Trenchlabs
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    Mar 2021 – Present | Fullstack Developer (Part-time)
-                                </p>
-                            </header>
-                            <p class="leading-normal text-md text-gray-650">
-                                Accra
-                            </p>
-                            <ul class="">
-                                <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                    <span
-                                        class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                    Building a platform to improve healthcare delivery in the country
-                                </li>
-                                <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                    <span
-                                        class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                    System testing to begin soon
-                                </li>
-                            </ul>
-                        </section>
-
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    Bra Ghana
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    Jan 2025 – Mar 2025 | Backend Developer
-                                </p>
-                            </header>
-                            <p class="leading-normal text-md text-gray-650">
-                                Remote
-                            </p>
-                            <ul class="">
-                                <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                    <span
-                                        class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                    Designed and developed a <span
-                                        class="font-medium text-gray-600 print:text-black">microservices-based social
-                                        platform</span> using <span
-                                        class="font-medium text-gray-600 print:text-black">NestJS</span> and <span
-                                        class="font-medium text-gray-600 print:text-black">PostgreSQL</span>
-                                </li>
-                                <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                    <span
-                                        class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                    Implemented key features: text/image/video posts, chat, events, e-commerce, ads,
-                                    payment, and lottery systems
-                                </li>
-                                <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                    <span
-                                        class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                    Built an <span class="font-medium text-gray-600 print:text-black">authentication
-                                        system</span>, <span class="font-medium text-gray-600 print:text-black">API
-                                        Gateway</span>, and <span
-                                        class="font-medium text-gray-600 print:text-black">NATS messaging</span> for
-                                    microservice communication
-                                </li>
-                            </ul>
-                        </section>
-
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    Just Go Health
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    Aug 2022 – Feb 2023 | Team Lead – Backend Developer (Part-time)
-                                </p>
-                            </header>
-                            <p class="leading-normal text-md text-gray-650">
-                                Accra
-                            </p>
-                            <ul class="">
-                            </ul>
-                        </section>
-
-                    </section>
-
-                    <section class="mt-8 first:mt-0">
-
-                        <!-- To keep in the same column -->
-                        <div class="break-inside-avoid">
-
-                            <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                COURSES & CERTIFICATIONS
-                            </h2>
 
                             <section class="mb-4.5 break-inside-avoid">
                                 <header>
                                     <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                        <a href="https://www.udemy.com/certificate/UC-a4503579-1c50-4e47-918d-dced32a19126"
+                                        Bra Ghana
+                                    </h3>
+                                    <p class="leading-normal text-md text-gray-650">
+                                        Jan 2025 – Mar 2025 | Backend Developer
+                                    </p>
+                                </header>
+                                <p class="leading-normal text-md text-gray-650">
+                                    Remote
+                                </p>
+                                <ul class="">
+                                    <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        <span
+                                            class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                        Designed and developed a <span
+                                            class="font-medium text-gray-600 print:text-black">microservices-based
+                                            social
+                                            platform</span> using <span
+                                            class="font-medium text-gray-600 print:text-black">NestJS</span> and <span
+                                            class="font-medium text-gray-600 print:text-black">PostgreSQL</span>
+                                    </li>
+                                    <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        <span
+                                            class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                        Implemented key features: text/image/video posts, chat, events, e-commerce, ads,
+                                        payment, and lottery systems
+                                    </li>
+                                    <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        <span
+                                            class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                        Built an <span class="font-medium text-gray-600 print:text-black">authentication
+                                            system</span>, <span class="font-medium text-gray-600 print:text-black">API
+                                            Gateway</span>, and <span
+                                            class="font-medium text-gray-600 print:text-black">NATS messaging</span> for
+                                        microservice communication
+                                    </li>
+                                </ul>
+                            </section>
+
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        Just Go Health
+                                    </h3>
+                                    <p class="leading-normal text-md text-gray-650">
+                                        Aug 2022 – Feb 2023 | Team Lead – Backend Developer (Part-time)
+                                    </p>
+                                </header>
+                                <p class="leading-normal text-md text-gray-650">
+                                    Accra
+                                </p>
+                                <ul class="">
+                                    <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        <span
+                                            class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                        Led backend development team in building healthcare management platform using
+                                        <span class="font-medium text-gray-600 print:text-black">Node.js</span> and
+                                        <span class="font-medium text-gray-600 print:text-black">MongoDB</span>
+                                    </li>
+                                    <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        <span
+                                            class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                        Designed and implemented RESTful APIs for patient management, appointments, and
+                                        medical records
+                                    </li>
+                                    <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        <span
+                                            class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                        Conducted code reviews, mentored junior developers, and established coding
+                                        standards
+                                    </li>
+                                </ul>
+                            </section>
+
+                        </section>
+
+                        <section class="mt-8 first:mt-0">
+
+                            <!-- To keep in the same column -->
+                            <div class="break-inside-avoid">
+
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    COURSES & CERTIFICATIONS
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            <a href="https://www.udemy.com/certificate/UC-a4503579-1c50-4e47-918d-dced32a19126"
+                                                class="group">
+                                                The Complete 2020 Web Development Bootcamp
+                                                <span
+                                                    class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                            </a>
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            07/2020 | Udemy
+                                        </p>
+                                    </header>
+                                </section>
+
+                            </div>
+
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        <a href="https://www.udemy.com/certificate/UC-b4544251-1f39-4f6a-b762-a28d2e52c1b6"
                                             class="group">
-                                            The Complete 2020 Web Development Bootcamp
+                                            Learn JavaScript from Scratch
                                             <span
                                                 class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
                                         </a>
                                     </h3>
                                     <p class="leading-normal text-md text-gray-650">
-                                        07/2020 | Udemy
+                                        08/2020 | Udemy
                                     </p>
                                 </header>
                             </section>
 
-                        </div>
-
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    <a href="https://www.udemy.com/certificate/UC-b4544251-1f39-4f6a-b762-a28d2e52c1b6"
-                                        class="group">
-                                        Learn JavaScript from Scratch
-                                        <span
-                                            class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                    </a>
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    08/2020 | Udemy
-                                </p>
-                            </header>
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        <a href="https://university.mongodb.com/course_completion/30720475-fd8c-4bbc-9612-b32e90d506ef"
+                                            class="group">
+                                            MongoDB Basics
+                                            <span
+                                                class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                        </a>
+                                    </h3>
+                                    <p class="leading-normal text-md text-gray-650">
+                                        05/2021 | MongoDB University
+                                    </p>
+                                </header>
+                            </section>
                         </section>
 
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    <a href="https://university.mongodb.com/course_completion/30720475-fd8c-4bbc-9612-b32e90d506ef"
-                                        class="group">
-                                        MongoDB Basics
-                                        <span
-                                            class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                    </a>
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    05/2021 | MongoDB University
-                                </p>
-                            </header>
-                        </section>
-                    </section>
+                        <section class="mt-8 first:mt-0">
 
-                    <section class="mt-8 first:mt-0">
+                            <!-- To keep in the same column -->
+                            <div class="break-inside-avoid">
 
-                        <!-- To keep in the same column -->
-                        <div class="break-inside-avoid">
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    PROJECTS
+                                </h2>
 
-                            <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                PROJECTS
-                            </h2>
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            <a href="https://github.com/amoako-franque/wep-app" class="group">
+                                                Blog Web App
+                                                <span
+                                                    class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                            </a>
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            MERN Stack
+                                        </p>
+                                    </header>
+                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        A full-featured <span class="font-medium text-gray-600 print:text-black">MERN
+                                            stack</span> (MongoDB, Express, React, Node.js) blogging application
+                                        demonstrating backend and frontend integration.
+                                    </p>
+                                </section>
+
+                            </div>
 
                             <section class="mb-4.5 break-inside-avoid">
                                 <header>
                                     <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                        <a href="https://github.com/amoako-franque/wep-app" class="group">
-                                            Blog Web App
+                                        <a href="https://github.com/amoako-franque/bookmed" class="group">
+                                            Book Med Online
                                             <span
                                                 class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
                                         </a>
@@ -296,247 +710,973 @@
                                     </p>
                                 </header>
                                 <p class="mt-2.1 text-md text-gray-700 leading-normal">
-                                    A full-featured <span class="font-medium text-gray-600 print:text-black">MERN
-                                        stack</span> (MongoDB, Express, React, Node.js) blogging application
-                                    demonstrating backend and frontend integration.
+                                    A <span class="font-medium text-gray-600 print:text-black">medical booking web
+                                        app</span> built with the <span
+                                        class="font-medium text-gray-600 print:text-black">MERN stack</span>, connecting
+                                    users with medical professionals for efficient healthcare service delivery.
                                 </p>
                             </section>
-
-                        </div>
-
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    <a href="https://github.com/amoako-franque/bookmed" class="group">
-                                        Book Med Online
-                                        <span
-                                            class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                    </a>
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    MERN Stack
-                                </p>
-                            </header>
-                            <p class="mt-2.1 text-md text-gray-700 leading-normal">
-                                A <span class="font-medium text-gray-600 print:text-black">medical booking web
-                                    app</span> built with the <span
-                                    class="font-medium text-gray-600 print:text-black">MERN stack</span>, connecting
-                                users with medical professionals for efficient healthcare service delivery.
-                            </p>
-                        </section>
-
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    <a href="https://github.com/amoako-franque/invoice_app" class="group">
-                                        Invoice Web App
-                                        <span
-                                            class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                    </a>
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    MERN Stack
-                                </p>
-                            </header>
-                            <p class="mt-2.1 text-md text-gray-700 leading-normal">
-                                A <span class="font-medium text-gray-600 print:text-black">MERN-based</span> invoicing
-                                application supporting receipts, pro forma invoices, and standard invoices.
-                            </p>
-                        </section>
-
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    <a href="https://client-cureonhealth.onrender.com" class="group">
-                                        Health Connect Platform
-                                        <span
-                                            class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                    </a>
-                                </h3>
-                                <p class="leading-normal text-md text-gray-650">
-                                    React, Node.js, Express, MongoDB, Tailwind CSS
-                                </p>
-                            </header>
-                            <p class="mt-2.1 text-md text-gray-700 leading-normal">
-                                A platform connecting users with healthcare professionals. Includes admin, client, and
-                                API components.
-                            </p>
-                        </section>
-
-                    </section>
-
-                    <section class="mt-8 first:mt-0">
-
-                        <!-- To keep in the same column -->
-                        <div class="break-inside-avoid">
-
-                            <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                SKILLS
-                            </h2>
 
                             <section class="mb-4.5 break-inside-avoid">
                                 <header>
                                     <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                        Backend
+                                        <a href="https://github.com/amoako-franque/invoice_app" class="group">
+                                            Invoice Web App
+                                            <span
+                                                class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                        </a>
+                                    </h3>
+                                    <p class="leading-normal text-md text-gray-650">
+                                        MERN Stack
+                                    </p>
+                                </header>
+                                <p class="mt-2.1 text-md text-gray-700 leading-normal">
+                                    A <span class="font-medium text-gray-600 print:text-black">MERN-based</span>
+                                    invoicing
+                                    application supporting receipts, pro forma invoices, and standard invoices.
+                                </p>
+                            </section>
+
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        <a href="https://client-cureonhealth.onrender.com" class="group">
+                                            Health Connect Platform
+                                            <span
+                                                class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                        </a>
+                                    </h3>
+                                    <p class="leading-normal text-md text-gray-650">
+                                        React, Node.js, Express, MongoDB, Tailwind CSS
+                                    </p>
+                                </header>
+                                <p class="mt-2.1 text-md text-gray-700 leading-normal">
+                                    A platform connecting users with healthcare professionals. Includes admin, client,
+                                    and
+                                    API components.
+                                </p>
+                            </section>
+
+                        </section>
+
+                        <section class="mt-8 first:mt-0">
+
+                            <!-- To keep in the same column -->
+                            <div class="break-inside-avoid">
+
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    SKILLS
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Backend
+                                        </h3>
+                                    </header>
+                                    <div class="my-3.2 last:pb-1.5">
+                                        <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                Node.js
+                                            </li>
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                Express.js
+                                            </li>
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                NestJS
+                                            </li>
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                Python
+                                            </li>
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                Go
+                                            </li>
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                REST APIs
+                                            </li>
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                Microservices
+                                            </li>
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                Passport.js
+                                            </li>
+                                            <li
+                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                                better-auth
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </section>
+
+                            </div>
+
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        Frontend
                                     </h3>
                                 </header>
                                 <div class="my-3.2 last:pb-1.5">
                                     <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
                                         <li
                                             class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Node.js
-                                        </li>
-
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            NestJS
+                                            React.js
                                         </li>
                                         <li
                                             class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Python
+                                            JavaScript
                                         </li>
                                         <li
                                             class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Go
+                                            TypeScript
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Tailwind CSS
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            HTML5
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            CSS3
                                         </li>
                                     </ul>
                                 </div>
                             </section>
 
-                        </div>
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        Database
+                                    </h3>
+                                </header>
+                                <div class="my-3.2 last:pb-1.5">
+                                    <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            PostgreSQL
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            MySQL
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            MongoDB
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Redis
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Supabase
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
 
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    Frontend
-                                </h3>
-                            </header>
-                            <div class="my-3.2 last:pb-1.5">
-                                <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        React.js
-                                    </li>
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        JavaScript
-                                    </li>
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        TypeScript
-                                    </li>
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        Tailwind CSS
-                                    </li>
-                                </ul>
-                            </div>
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        Tools & Technologies
+                                    </h3>
+                                </header>
+                                <div class="my-3.2 last:pb-1.5">
+                                    <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Git
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            GitHub
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Docker
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            NATS
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            API Gateway
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            JWT
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Postman
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
+
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        Testing
+                                    </h3>
+                                </header>
+                                <div class="my-3.2 last:pb-1.5">
+                                    <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Jest
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Mocha
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Chai
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
+
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        Methodologies & Practices
+                                    </h3>
+                                </header>
+                                <div class="my-3.2 last:pb-1.5">
+                                    <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Agile/Scrum
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            System Design
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Code Review
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Technical Leadership
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
+
+                            <section class="mb-4.5 break-inside-avoid">
+                                <header>
+                                    <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                        Soft Skills
+                                    </h3>
+                                </header>
+                                <div class="my-3.2 last:pb-1.5">
+                                    <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Problem-solving
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Communication
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Collaboration
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
+
                         </section>
 
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    Database
-                                </h3>
-                            </header>
-                            <div class="my-3.2 last:pb-1.5">
-                                <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        PostgreSQL
-                                    </li>
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        MySQL
-                                    </li>
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        MongoDB
-                                    </li>
-                                </ul>
-                            </div>
-                        </section>
+                        <section class="mt-8 first:mt-0">
 
-                        <section class="mb-4.5 break-inside-avoid">
-                            <header>
-                                <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                    Tools
-                                </h3>
-                            </header>
-                            <div class="my-3.2 last:pb-1.5">
-                                <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        Git
-                                    </li>
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        GitHub
-                                    </li>
-                                    <li
-                                        class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                        Docker
-                                    </li>
+                            <!-- To keep in the same column -->
+                            <div class="break-inside-avoid">
 
-                                </ul>
-                            </div>
-                        </section>
-
-                    </section>
-
-                    <section class="mt-8 first:mt-0">
-
-                        <!-- To keep in the same column -->
-                        <div class="break-inside-avoid">
-
-                            <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                CONTACT
-                            </h2>
-                            <div class="flex items-center mb-4">
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    CONTACT
+                                </h2>
+                                <!-- <div class="flex items-center mb-4">
                                 <h2 class="mb-4 font-bold tracking-widest text-sm2 text-blue-500 print:font-normal">
                                     Call me franque
                                 </h2>
+                                </div> -->
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <ul class="list-inside pr-7">
+                                        <li class="mt-1.5 leading-normal text-gray-700 text-md">
+                                            Accra, Ghana
+                                        </li>
+                                        <li class="mt-1.5 leading-normal text-gray-700 text-md">
+                                            <a href="mailto:frank.amoako-dev@outlook.com" class="group">
+                                                frank.amoako-dev@outlook.com
+                                                <span
+                                                    class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                            </a>
+                                        </li>
+                                        <li class="mt-1.5 leading-normal text-gray-700 text-md">
+                                            <a href="https://x.com/armoako" class="group">
+                                                x.com/armoako
+                                                <span
+                                                    class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                            </a>
+                                        </li>
+                                        <li class="mt-1.5 leading-normal text-gray-700 text-md">
+                                            <a href="https://github.com/amoako-franque" class="group">
+                                                github.com/amoako-franque
+                                                <span
+                                                    class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </section>
+
                             </div>
-                            <section class="mb-4.5 break-inside-avoid">
-                                <ul class="list-inside pr-7">
-                                    <li class="mt-1.5 leading-normal text-gray-700 text-md">
-                                        Accra, Ghana
-                                    </li>
-                                    <li class="mt-1.5 leading-normal text-gray-700 text-md">
-                                        <a href="mailto:frank.amoako-dev@outlook.com" class="group">
-                                            frank.amoako-dev@outlook.com
-                                            <span
-                                                class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                        </a>
-                                    </li>
-                                    <li class="mt-1.5 leading-normal text-gray-700 text-md">
-                                        <a href="https://x.com/armoako" class="group">
-                                            x.com/armoako
-                                            <span
-                                                class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                        </a>
-                                    </li>
-                                    <li class="mt-1.5 leading-normal text-gray-700 text-md">
-                                        <a href="https://github.com/amoako-franque" class="group">
-                                            github.com/amoako-franque
-                                            <span
-                                                class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </section>
 
+                        </section>
+
+                    </div>
+                    <!-- end Column -->
+                </div>
+
+                <!-- Pharmacist Resume -->
+                <div id="pharmacist" class="tab-content">
+                    <!-- Name -->
+                    <header class="flex items-center mb-8 md:mb-11">
+                        <div class="initials-container mr-5 flex items-center justify-center bg-gray-700 font-semibold print:bg-black rounded-full"
+                            style="width: 3.5rem; height: 3.5rem; min-width: 3.5rem;">
+                            <div class="text-xl leading-none">
+                                <span class="text-teal-400">F</span><span class="text-green-400">A</span><span
+                                    class="text-blue-300">B</span>
+                            </div>
                         </div>
+                        <h1
+                            class="text-2xl bg-gray-700 animate-pulse duration-300  font-semibold rounded-r-full pl-4 pr-4 -ml-8 text-gray-200 pb-px">
+                            Dr. (Pharm) Frank Amoako Boafo
+                        </h1>
+                    </header>
+                    <!-- end Name -->
 
+                    <!-- Contact Info -->
+                    <section class="mb-6 break-inside-avoid">
+                        <ul class="list-inside pr-7 text-sm text-gray-700">
+                            <li class="mt-1.5 leading-normal">
+                                Address: No. 2 Martey Bu CL, Teshie Nungua Estate – Accra, Ghana
+                            </li>
+                            <li class="mt-1.5 leading-normal">
+                                Email: <a href="mailto:boafof@gmail.com" class="group">boafof@gmail.com<span
+                                        class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span></a>
+                            </li>
+                            <!-- <li class="mt-1.5 leading-normal">
+                                Phone: 0206443322
+                            </li> -->
+                            <li class="mt-1.5 leading-normal">
+                                LinkedIn: <a href="https://www.linkedin.com/in/frank-amoako"
+                                    class="group">linkedin.com/in/frank-amoako<span
+                                        class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span></a>
+                                <span
+                                    class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
+                                </a>
+                            </li>
+                        </ul>
                     </section>
 
+                    <!-- Title -->
+                    <section class="mb-6 break-inside-avoid">
+                        <h2 class="mb-2 font-bold text-lg text-gray-700">
+                            PHARMACIST | QPPV
+                        </h2>
+                    </section>
+
+                    <!-- Column -->
+                    <div
+                        class="md:col-count-2 print:col-count-2 col-gap-md md:h-letter-col print:h-letter-col col-fill-auto">
+
+                        <section class="mt-8 first:mt-0">
+                            <div class="break-inside-avoid">
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    SUMMARY
+                                </h2>
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        6+ years' experience providing pharmaceutical services, accurately dispensing
+                                        medications, and maintaining precise records. Skilled in consulting with
+                                        physicians and patients regarding dosage, interactions, and side effects.
+                                        Strong in inventory management and ensuring continuous availability of essential
+                                        supplies.
+                                    </p>
+                                </section>
+                            </div>
+                        </section>
+
+                        <section class="mt-8 first:mt-0">
+                            <div class="break-inside-avoid">
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    WORK EXPERIENCE
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Pharmacovigilance (PV) Consultant / Local Pharmacovigilance Responsible
+                                            Person (LPRP/LQPPV) – Ghana
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            PHV LATAM — Accra
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            02/2024 – Present
+                                        </p>
+                                    </header>
+                                    <ul class="mt-2.1">
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            24/7 availability as the single PV contact point for FDA Ghana.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Monitoring product safety, emerging safety concerns, and overall
+                                            risk–benefit balance.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Oversight of the entire PV system, including the quality system.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Intake and local processing of ICSRs.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Local submission of regulatory documents and monitoring non-indexed
+                                            literature.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Fulfilled all local PV requirements as mandated by FDA Ghana.
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Locum Pharmacist
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Euracare Advanced Diagnostics and Heart Centre — Labone, Accra
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            04/2024 – Present
+                                        </p>
+                                    </header>
+                                    <ul class="mt-2.1">
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Provided post-prescribing advice through communication with healthcare
+                                            professionals.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Delivered drug information and counselling for safe medication use.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Offered pharmaceutical care, including therapy management and clinical
+                                            interventions.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Conducted medication reconciliation, ADR monitoring, and implemented safety
+                                            protocols.
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Pharmacy Manager
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            EarlyCare Pharmacy — Nungua Buade
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            04/2022 – 03/2024
+                                        </p>
+                                    </header>
+                                    <ul class="mt-2.1">
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Implemented digital health solutions to enhance pharmacy operations.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Managed inventory, controlled costs, and optimized workflow efficiency.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Supervised pharmacy staff and maintained high service standards through
+                                            coaching and feedback.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Ensured regulatory compliance, accurate documentation, and continuous
+                                            quality improvement.
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Pharmacist (Part-time)
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Millan Chemists — Sakumono
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            01/2018 – 03/2024
+                                        </p>
+                                    </header>
+                                    <ul class="mt-2.1">
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Delivered personalized patient counselling and medication therapy
+                                            management.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Managed dispensing, prescription fulfillment, and adherence programs.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Collaborated with healthcare providers on accurate medication regimens.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Conducted medication reviews and educated patients on safe use.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Supervised 4 MCAs and 3 pharmacist interns, improving performance by 15%.
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Pharmacist
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Camden Pharmacy — Tse-Addo, Trade Fair
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            04/2018 – 04/2022
+                                        </p>
+                                    </header>
+                                    <ul class="mt-2.1">
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Counselled patients on medication use and health conditions.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Educated clients on rational and safe use of medicines.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Managed pharmacy workflow to ensure accurate prescription fulfillment.
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Intern Pharmacist
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Millan Chemists — Sakumono
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            06/2017 – 09/2017
+                                        </p>
+                                    </header>
+                                    <ul class="mt-2.1">
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Requisitioned medications based on inventory checks.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Dispensed prescription and OTC medications.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Counseled patients on usage, side effects, and storage of medicines.
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Intern Pharmacist
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Korle-Bu Teaching Hospital — Accra
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            10/2016 – 06/2017
+                                        </p>
+                                    </header>
+                                    <ul class="mt-2.1">
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Assisted in providing pharmaceutical care to inpatients and outpatients
+                                            under supervision.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Managed receiving, stocking, and delivering medical supplies.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Worked within a multidisciplinary team to educate and advise patients.
+                                        </li>
+                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
+                                            <span
+                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
+                                            Conducted drug utilization reviews and patient counselling sessions.
+                                        </li>
+                                    </ul>
+                                </section>
+                            </div>
+                        </section>
+
+                        <section class="mt-8 first:mt-0">
+                            <div class="break-inside-avoid">
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    EDUCATION
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Bachelor of Pharmacy (BPharm)
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Central University
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            10/2012 – 06/2016
+                                        </p>
+                                    </header>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Doctor of Pharmacy (PharmD Top-up)
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Kwame Nkrumah University of Science and Technology
+                                        </p>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            10/2020 – 11/2022
+                                        </p>
+                                    </header>
+                                </section>
+                            </div>
+                        </section>
+
+                        <section class="mt-8 first:mt-0">
+                            <div class="break-inside-avoid">
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    COURSES & CERTIFICATIONS
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Qualified Person for Pharmacovigilance (QPPV) – FDA Ghana
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            License: QPPV-P-ACCFDA-112021003 — 10/2021
+                                        </p>
+                                    </header>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            ISO 9001:2015 Quality Management System – Foundation
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            Ghana Standards Authority (QMSF/21/10/FAB/155) — 10/2021
+                                        </p>
+                                    </header>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Specialized training in pharmacovigilance & regulatory systems
+                                        </h3>
+                                    </header>
+                                </section>
+                            </div>
+                        </section>
+
+                        <section class="mt-8 first:mt-0">
+                            <div class="break-inside-avoid">
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    SKILLS
+                                </h2>
+                                <div class="my-3.2 last:pb-1.5">
+                                    <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Patient care & counselling
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Staff supervision
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Training & mentoring
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Sales
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Inventory management
+                                        </li>
+                                        <li
+                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
+                                            Health promotion
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="mt-8 first:mt-0">
+                            <div class="break-inside-avoid">
+                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
+                                    VOLUNTEERING EXPERIENCE
+                                </h2>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Ghana Pharmaceutical Students Association — Health Educator
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            08/2013
+                                        </p>
+                                    </header>
+                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        Conducted drug safety education campaigns in selected communities.
+                                    </p>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            GPSA Drug Safety Campaign — Health Educator
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            08/2014
+                                        </p>
+                                    </header>
+                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        Educated the public on medication use, storage, and expiration checks.
+                                    </p>
+                                </section>
+
+                                <section class="mb-4.5 break-inside-avoid">
+                                    <header>
+                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
+                                            Joy FM Easter Soup Kitchen — Health Educator
+                                        </h3>
+                                        <p class="leading-normal text-md text-gray-650">
+                                            04/2014
+                                        </p>
+                                    </header>
+                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
+                                        Participated in medical screening and public health education at Afua Sutherland
+                                        Park while working with medical professionals to manage and treat individuals
+                                        seeking care.
+                                    </p>
+                                </section>
+                            </div>
+                        </section>
+
+                    </div>
+                    <!-- end Column -->
                 </div>
-                <!-- end Column -->
 
             </div>
             <!-- end Page -->
 
         </main>
+
+        <script>
+            const THEME_KEY = 'fab-theme'
+
+            document.addEventListener('DOMContentLoaded', () => {
+                applyTheme(localStorage.getItem(THEME_KEY) || 'light')
+
+                // Initialize download button visibility based on active tab
+                const activeTab = document.querySelector('.tab-content.active')
+                if (activeTab) {
+                    const tabName = activeTab.id
+                    const downloadSoftware = document.getElementById('download-software')
+                    const downloadPharmacist = document.getElementById('download-pharmacist')
+
+                    if (tabName === 'software') {
+                        if (downloadSoftware) downloadSoftware.style.display = 'inline-flex'
+                        if (downloadPharmacist) downloadPharmacist.style.display = 'none'
+                    } else if (tabName === 'pharmacist') {
+                        if (downloadSoftware) downloadSoftware.style.display = 'none'
+                        if (downloadPharmacist) downloadPharmacist.style.display = 'inline-flex'
+                    }
+                }
+            })
+
+            function switchTab(tabName, buttonEl) {
+                const tabContents = document.querySelectorAll('.tab-content')
+                tabContents.forEach(content => content.classList.remove('active'))
+
+                const tabButtons = document.querySelectorAll('.tab-button')
+                tabButtons.forEach(button => button.classList.remove('active'))
+
+                document.getElementById(tabName).classList.add('active')
+
+                if (buttonEl) {
+                    buttonEl.classList.add('active')
+                }
+
+                // Show/hide download buttons based on active tab
+                const downloadSoftware = document.getElementById('download-software')
+                const downloadPharmacist = document.getElementById('download-pharmacist')
+
+                if (tabName === 'software') {
+                    if (downloadSoftware) downloadSoftware.style.display = 'inline-flex'
+                    if (downloadPharmacist) downloadPharmacist.style.display = 'none'
+                } else if (tabName === 'pharmacist') {
+                    if (downloadSoftware) downloadSoftware.style.display = 'none'
+                    if (downloadPharmacist) downloadPharmacist.style.display = 'inline-flex'
+                }
+            }
+
+            function toggleTheme() {
+                const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark'
+                applyTheme(nextTheme)
+            }
+
+            function applyTheme(theme) {
+                const body = document.body
+                const toggle = document.getElementById('theme-toggle')
+
+                body.classList.toggle('dark-mode', theme === 'dark')
+
+                if (toggle) {
+                    toggle.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode'
+                }
+
+                localStorage.setItem(THEME_KEY, theme)
+            }
+
+            function downloadResume(resumeType) {
+                // Determine which PDF file to download
+                let pdfFile
+                if (resumeType === 'software') {
+                    pdfFile = './frank-amoako-dev.pdf'
+                } else if (resumeType === 'pharmacist') {
+                    pdfFile = './frank-amoako-pharmacist.pdf'
+                } else {
+                    console.error('Invalid resume type')
+                    return
+                }
+
+                // Create a temporary link element to trigger download
+                const link = document.createElement('a')
+                link.href = pdfFile
+                link.download = pdfFile.split('/').pop() // Get just the filename
+                link.style.display = 'none'
+
+                // Append to body, click, and remove
+                document.body.appendChild(link)
+                link.click()
+
+                // Remove link after a short delay
+                setTimeout(() => {
+                    if (link.parentNode) {
+                        document.body.removeChild(link)
+                    }
+                }, 100)
+            }
+
+            // Add spin animation for loading state
+            const style = document.createElement('style')
+            style.textContent = `
+                @keyframes spin {
+                    from { transform: rotate(0deg); }
+                    to { transform: rotate(360deg); }
+                }
+            `
+            document.head.appendChild(style)
+        </script>
 
     </body>
 
