@@ -111,6 +111,39 @@
                 fill: currentColor;
             }
 
+            /* Ensure two columns layout */
+            .col-count-2 {
+                column-count: 2 !important;
+            }
+
+            /* Prevent horizontal scroll */
+            body {
+                overflow-x: hidden;
+            }
+
+            .page {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            /* Ensure skills don't overflow */
+            .flex.flex-wrap {
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+
+            /* Prevent column overflow */
+            [class*="col-count-2"] {
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
+            /* Ensure page doesn't exceed viewport */
+            main {
+                overflow-x: hidden;
+                max-width: 100vw;
+            }
+
             body.dark-mode .download-btn {
                 background-color: #4f46e5;
             }
@@ -352,48 +385,13 @@
         <main class="font-firago hyphens-manual">
 
             <!-- Page -->
-            <div
-                class="p-6 mx-auto page max-w-2xl print:max-w-letter md:max-w-letter md:h-letter xsm:p-8 sm:p-9 md:p-16 bg-white">
+            <div class="p-6 mx-auto page max-w-2xl print:max-w-letter md:max-w-letter md:h-letter xsm:p-8 sm:p-9 md:p-16 bg-white"
+                style="overflow-x: hidden; width: 100%; max-width: 100%;">
 
-                <!-- Tabs, Download Button & Theme Toggle -->
-                <div class="flex flex-wrap items-center gap-3 mb-6 print:hidden">
-                    <div class="tabs-container">
-                        <button class="tab-button active" onclick="switchTab('software', this)">Software
-                            Developer</button>
-                        <button class="tab-button" onclick="switchTab('pharmacist', this)">Pharmacist</button>
-                    </div>
-                    <div class="download-buttons-container">
-                        <button id="download-software" type="button" class="download-btn"
-                            onclick="downloadResume('software')" title="Download Software Developer Resume">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            Download PDF
-                        </button>
-                        <button id="download-pharmacist" type="button" class="download-btn"
-                            onclick="downloadResume('pharmacist')" title="Download Pharmacist Resume"
-                            style="display: none;">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            Download PDF
-                        </button>
-                    </div>
-                    <button id="theme-toggle" type="button" class="theme-toggle" onclick="toggleTheme()">
-                        Dark Mode
-                    </button>
-                </div>
-
-                <!-- Software Developer Resume -->
-                <div id="software" class="tab-content active">
+                <!-- Name, Download Button & Theme Toggle -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-8 md:mb-11 print:hidden">
                     <!-- Name -->
-                    <header class="flex items-center mb-8 md:mb-11">
+                    <header class="flex items-center">
                         <div class="initials-container mr-5 flex items-center justify-center bg-gray-700 font-semibold print:bg-black rounded-full"
                             style="width: 3.5rem; height: 3.5rem; min-width: 3.5rem;">
                             <div class="text-xl leading-none">
@@ -408,9 +406,36 @@
                     </header>
                     <!-- end Name -->
 
+                    <!-- Theme Toggle -->
+                    <div class="flex items-center gap-3">
+                        <button id="theme-toggle" type="button" class="theme-toggle" onclick="toggleTheme()">
+                            Dark Mode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Name (for print) -->
+                <header class="hidden print:flex items-center mb-8 md:mb-11">
+                    <div class="initials-container mr-5 flex items-center justify-center bg-gray-700 font-semibold print:bg-black rounded-full"
+                        style="width: 3.5rem; height: 3.5rem; min-width: 3.5rem;">
+                        <div class="text-xl leading-none">
+                            <span class="text-teal-400">F</span><span class="text-green-400">A</span><span
+                                class="text-blue-300">B</span>
+                        </div>
+                    </div>
+                    <h1
+                        class="text-2xl bg-gray-700 animate-pulse duration-300  font-semibold rounded-r-full pl-4 pr-4 -ml-8 text-gray-200 pb-px">
+                        Frank Amoako Boafo
+                    </h1>
+                </header>
+                <!-- end Name (for print) -->
+
+                <!-- Software Developer Resume -->
+                <div id="software">
+
                     <!-- Column -->
-                    <div
-                        class="md:col-count-2 print:col-count-2 col-gap-md md:h-letter-col print:h-letter-col col-fill-auto">
+                    <div class="col-count-2 col-gap-md md:h-letter-col print:h-letter-col col-fill-auto"
+                        style="max-width: 100%; overflow-x: hidden;">
 
                         <section class="mt-8 first:mt-0">
 
@@ -808,10 +833,7 @@
                                                 class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
                                                 Passport.js
                                             </li>
-                                            <li
-                                                class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                                better-auth
-                                            </li>
+
                                         </ul>
                                     </div>
                                 </section>
@@ -842,14 +864,7 @@
                                             class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
                                             Tailwind CSS
                                         </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            HTML5
-                                        </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            CSS3
-                                        </li>
+
                                     </ul>
                                 </div>
                             </section>
@@ -939,14 +954,7 @@
                                             class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
                                             Jest
                                         </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Mocha
-                                        </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Chai
-                                        </li>
+
                                     </ul>
                                 </div>
                             </section>
@@ -959,10 +967,7 @@
                                 </header>
                                 <div class="my-3.2 last:pb-1.5">
                                     <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Agile/Scrum
-                                        </li>
+
                                         <li
                                             class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
                                             System Design
@@ -1055,517 +1060,6 @@
                     <!-- end Column -->
                 </div>
 
-                <!-- Pharmacist Resume -->
-                <div id="pharmacist" class="tab-content">
-                    <!-- Name -->
-                    <header class="flex items-center mb-8 md:mb-11">
-                        <div class="initials-container mr-5 flex items-center justify-center bg-gray-700 font-semibold print:bg-black rounded-full"
-                            style="width: 3.5rem; height: 3.5rem; min-width: 3.5rem;">
-                            <div class="text-xl leading-none">
-                                <span class="text-teal-400">F</span><span class="text-green-400">A</span><span
-                                    class="text-blue-300">B</span>
-                            </div>
-                        </div>
-                        <h1
-                            class="text-2xl bg-gray-700 animate-pulse duration-300  font-semibold rounded-r-full pl-4 pr-4 -ml-8 text-gray-200 pb-px">
-                            Dr. (Pharm) Frank Amoako Boafo
-                        </h1>
-                    </header>
-                    <!-- end Name -->
-
-                    <!-- Contact Info -->
-                    <section class="mb-6 break-inside-avoid">
-                        <ul class="list-inside pr-7 text-sm text-gray-700">
-                            <li class="mt-1.5 leading-normal">
-                                Address: Teshie Nungua Estate – Accra, Ghana
-                            </li>
-                            <li class="mt-1.5 leading-normal">
-                                Email: <a href="mailto:boafof@gmail.com" class="group">boafof@gmail.com<span
-                                        class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span></a>
-                            </li>
-                            <!-- <li class="mt-1.5 leading-normal">
-                                Phone: 0206443322
-                            </li> -->
-                            <li class="mt-1.5 leading-normal">
-                                LinkedIn: <a href="https://www.linkedin.com/in/frank-amoako"
-                                    class="group">linkedin.com/in/frank-amoako<span
-                                        class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span></a>
-                                <span
-                                    class="inline-block text-gray-550 print:text-black font-normal group-hover:text-gray-700 transition duration-100 ease-in">↗</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!-- Title -->
-                    <section class="mb-6 break-inside-avoid">
-                        <h2 class="mb-2 font-bold text-lg text-gray-700">
-                            PHARMACIST | QPPV
-                        </h2>
-                    </section>
-
-                    <!-- Column -->
-                    <div
-                        class="md:col-count-2 print:col-count-2 col-gap-md md:h-letter-col print:h-letter-col col-fill-auto">
-
-                        <section class="mt-8 first:mt-0">
-                            <div class="break-inside-avoid">
-                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                    SUMMARY
-                                </h2>
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
-                                        6+ years' experience providing pharmaceutical services, accurately dispensing
-                                        medications, and maintaining precise records. Skilled in consulting with
-                                        physicians and patients regarding dosage, interactions, and side effects.
-                                        Strong in inventory management and ensuring continuous availability of essential
-                                        supplies.
-                                    </p>
-                                </section>
-                            </div>
-                        </section>
-
-                        <section class="mt-8 first:mt-0">
-                            <div class="break-inside-avoid">
-                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                    WORK EXPERIENCE
-                                </h2>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Pharmacovigilance (PV) Consultant / Local Pharmacovigilance Responsible
-                                            Person (LPRP/LQPPV) – Ghana
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            PHV LATAM — Accra
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            02/2024 – Present
-                                        </p>
-                                    </header>
-                                    <ul class="mt-2.1">
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            24/7 availability as the single PV contact point for FDA Ghana.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Monitoring product safety, emerging safety concerns, and overall
-                                            risk–benefit balance.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Oversight of the entire PV system, including the quality system.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Intake and local processing of ICSRs.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Local submission of regulatory documents and monitoring non-indexed
-                                            literature.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Fulfilled all local PV requirements as mandated by FDA Ghana.
-                                        </li>
-                                    </ul>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Locum Pharmacist
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            Euracare Advanced Diagnostics and Heart Centre — Labone, Accra
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            04/2024 – Present
-                                        </p>
-                                    </header>
-                                    <ul class="mt-2.1">
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Provided post-prescribing advice through communication with healthcare
-                                            professionals.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Delivered drug information and counselling for safe medication use.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Offered pharmaceutical care, including therapy management and clinical
-                                            interventions.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Conducted medication reconciliation, ADR monitoring, and implemented safety
-                                            protocols.
-                                        </li>
-                                    </ul>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Pharmacy Manager
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            EarlyCare Pharmacy — Nungua Buade
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            04/2022 – 03/2024
-                                        </p>
-                                    </header>
-                                    <ul class="mt-2.1">
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Implemented digital health solutions to enhance pharmacy operations.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Managed inventory, controlled costs, and optimized workflow efficiency.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Supervised pharmacy staff and maintained high service standards through
-                                            coaching and feedback.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Ensured regulatory compliance, accurate documentation, and continuous
-                                            quality improvement.
-                                        </li>
-                                    </ul>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Pharmacist (Part-time)
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            Millan Chemists — Sakumono
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            01/2018 – 03/2024
-                                        </p>
-                                    </header>
-                                    <ul class="mt-2.1">
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Delivered personalized patient counselling and medication therapy
-                                            management.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Managed dispensing, prescription fulfillment, and adherence programs.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Collaborated with healthcare providers on accurate medication regimens.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Conducted medication reviews and educated patients on safe use.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Supervised 4 MCAs and 3 pharmacist interns, improving performance by 15%.
-                                        </li>
-                                    </ul>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Pharmacist
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            Camden Pharmacy — Tse-Addo, Trade Fair
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            04/2018 – 04/2022
-                                        </p>
-                                    </header>
-                                    <ul class="mt-2.1">
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Counselled patients on medication use and health conditions.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Educated clients on rational and safe use of medicines.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Managed pharmacy workflow to ensure accurate prescription fulfillment.
-                                        </li>
-                                    </ul>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Intern Pharmacist
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            Millan Chemists — Sakumono
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            06/2017 – 09/2017
-                                        </p>
-                                    </header>
-                                    <ul class="mt-2.1">
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Requisitioned medications based on inventory checks.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Dispensed prescription and OTC medications.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Counseled patients on usage, side effects, and storage of medicines.
-                                        </li>
-                                    </ul>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Intern Pharmacist
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            Korle-Bu Teaching Hospital — Accra
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            10/2016 – 06/2017
-                                        </p>
-                                    </header>
-                                    <ul class="mt-2.1">
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Assisted in providing pharmaceutical care to inpatients and outpatients
-                                            under supervision.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Managed receiving, stocking, and delivering medical supplies.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Worked within a multidisciplinary team to educate and advise patients.
-                                        </li>
-                                        <li class="mt-2.1 text-md text-gray-700 leading-normal">
-                                            <span
-                                                class="absolute -ml-3 sm:-ml-3.2 select-none transform -translate-y-px">›</span>
-                                            Conducted drug utilization reviews and patient counselling sessions.
-                                        </li>
-                                    </ul>
-                                </section>
-                            </div>
-                        </section>
-
-                        <section class="mt-8 first:mt-0">
-                            <div class="break-inside-avoid">
-                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                    EDUCATION
-                                </h2>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Bachelor of Pharmacy (BPharm)
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            Central University
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            10/2012 – 06/2016
-                                        </p>
-                                    </header>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Doctor of Pharmacy (PharmD Top-up)
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            Kwame Nkrumah University of Science and Technology
-                                        </p>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            10/2020 – 11/2022
-                                        </p>
-                                    </header>
-                                </section>
-                            </div>
-                        </section>
-
-                        <section class="mt-8 first:mt-0">
-                            <div class="break-inside-avoid">
-                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                    COURSES & CERTIFICATIONS
-                                </h2>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Qualified Person for Pharmacovigilance (QPPV) – FDA Ghana
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            License: QPPV-P-ACCFDA-112021003 — 10/2021
-                                        </p>
-                                    </header>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            ISO 9001:2015 Quality Management System – Foundation
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            Ghana Standards Authority (QMSF/21/10/FAB/155) — 10/2021
-                                        </p>
-                                    </header>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Specialized training in pharmacovigilance & regulatory systems
-                                        </h3>
-                                    </header>
-                                </section>
-                            </div>
-                        </section>
-
-                        <section class="mt-8 first:mt-0">
-                            <div class="break-inside-avoid">
-                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                    SKILLS
-                                </h2>
-                                <div class="my-3.2 last:pb-1.5">
-                                    <ul class="flex flex-wrap text-md leading-relaxed -mr-1.6 -mb-1.6">
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Patient care & counselling
-                                        </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Staff supervision
-                                        </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Training & mentoring
-                                        </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Sales
-                                        </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Inventory management
-                                        </li>
-                                        <li
-                                            class="px-2.5 mr-1.6 mb-1.6 text-base text-gray-750 print:bg-white print:border-inset bg-gray-200">
-                                            Health promotion
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section class="mt-8 first:mt-0">
-                            <div class="break-inside-avoid">
-                                <h2 class="mb-4 font-bold tracking-widest text-sm2 text-gray-550 print:font-normal">
-                                    VOLUNTEERING EXPERIENCE
-                                </h2>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Ghana Pharmaceutical Students Association — Health Educator
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            08/2013
-                                        </p>
-                                    </header>
-                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
-                                        Conducted drug safety education campaigns in selected communities.
-                                    </p>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            GPSA Drug Safety Campaign — Health Educator
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            08/2014
-                                        </p>
-                                    </header>
-                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
-                                        Educated the public on medication use, storage, and expiration checks.
-                                    </p>
-                                </section>
-
-                                <section class="mb-4.5 break-inside-avoid">
-                                    <header>
-                                        <h3 class="text-lg font-semibold text-gray-700 leading-snugish">
-                                            Joy FM Easter Soup Kitchen — Health Educator
-                                        </h3>
-                                        <p class="leading-normal text-md text-gray-650">
-                                            04/2014
-                                        </p>
-                                    </header>
-                                    <p class="mt-2.1 text-md text-gray-700 leading-normal">
-                                        Participated in medical screening and public health education at Afua Sutherland
-                                        Park while working with medical professionals to manage and treat individuals
-                                        seeking care.
-                                    </p>
-                                </section>
-                            </div>
-                        </section>
-
-                    </div>
-                    <!-- end Column -->
-                </div>
-
             </div>
             <!-- end Page -->
 
@@ -1576,49 +1070,8 @@
 
             document.addEventListener('DOMContentLoaded', () => {
                 applyTheme(localStorage.getItem(THEME_KEY) || 'light')
-
-                // Initialize download button visibility based on active tab
-                const activeTab = document.querySelector('.tab-content.active')
-                if (activeTab) {
-                    const tabName = activeTab.id
-                    const downloadSoftware = document.getElementById('download-software')
-                    const downloadPharmacist = document.getElementById('download-pharmacist')
-
-                    if (tabName === 'software') {
-                        if (downloadSoftware) downloadSoftware.style.display = 'inline-flex'
-                        if (downloadPharmacist) downloadPharmacist.style.display = 'none'
-                    } else if (tabName === 'pharmacist') {
-                        if (downloadSoftware) downloadSoftware.style.display = 'none'
-                        if (downloadPharmacist) downloadPharmacist.style.display = 'inline-flex'
-                    }
-                }
             })
 
-            function switchTab(tabName, buttonEl) {
-                const tabContents = document.querySelectorAll('.tab-content')
-                tabContents.forEach(content => content.classList.remove('active'))
-
-                const tabButtons = document.querySelectorAll('.tab-button')
-                tabButtons.forEach(button => button.classList.remove('active'))
-
-                document.getElementById(tabName).classList.add('active')
-
-                if (buttonEl) {
-                    buttonEl.classList.add('active')
-                }
-
-                // Show/hide download buttons based on active tab
-                const downloadSoftware = document.getElementById('download-software')
-                const downloadPharmacist = document.getElementById('download-pharmacist')
-
-                if (tabName === 'software') {
-                    if (downloadSoftware) downloadSoftware.style.display = 'inline-flex'
-                    if (downloadPharmacist) downloadPharmacist.style.display = 'none'
-                } else if (tabName === 'pharmacist') {
-                    if (downloadSoftware) downloadSoftware.style.display = 'none'
-                    if (downloadPharmacist) downloadPharmacist.style.display = 'inline-flex'
-                }
-            }
 
             function toggleTheme() {
                 const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark'
@@ -1638,17 +1091,9 @@
                 localStorage.setItem(THEME_KEY, theme)
             }
 
-            function downloadResume(resumeType) {
-                // Determine which PDF file to download
-                let pdfFile
-                if (resumeType === 'software') {
-                    pdfFile = './frank-amoako-dev.pdf'
-                } else if (resumeType === 'pharmacist') {
-                    pdfFile = './frank-amoako-pharmacist.pdf'
-                } else {
-                    console.error('Invalid resume type')
-                    return
-                }
+            function downloadResume() {
+                // PDF file to download
+                const pdfFile = './frank-amoako-dev.pdf'
 
                 // Create a temporary link element to trigger download
                 const link = document.createElement('a')
